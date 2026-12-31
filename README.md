@@ -6,6 +6,11 @@ Dự án mở rộng bài [Build a DEX](https://speedrunethereum.com/challenge/d
 
 > Đồ án học tập trên testnet, chưa được kiểm toán. Không dùng với tiền thật.
 
+| Contract | Địa chỉ trên Sepolia |
+|---|---|
+| DEX | [`0xb7Aa5FF048858fbadceC52a2B673D4b0e7678a39`](https://sepolia.etherscan.io/address/0xb7aa5ff048858fbadcec52a2b673d4b0e7678a39) |
+| Balloons (BAL) | [`0x6AF56fE4f7D8703107FA026C8aF444694cc84CdE`](https://sepolia.etherscan.io/address/0x6af56fe4f7d8703107fa026c8af444694cc84cde) |
+
 ## Đã cải tiến gì?
 
 "Bản gốc" ở đây là **lời giải mẫu trong README của challenge**, được giữ lại ở [`DEXOriginal.sol`](packages/hardhat/contracts/mocks/DEXOriginal.sol) để so sánh.
