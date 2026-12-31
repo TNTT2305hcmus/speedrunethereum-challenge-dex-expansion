@@ -23,6 +23,8 @@ cache-zk
 # local deployments
 deployments/default
 deployments/localhost
+# transactions still in flight while a deploy runs
+deployments/*/.pending_transactions.json
 
 # typescript
 *.tsbuildinfo

@@ -43,10 +43,13 @@ function getDirectories(path: string) {
 }
 
 function getContractNames(path: string) {
-  return fs
-    .readdirSync(path, { withFileTypes: true })
-    .filter(dirent => dirent.isFile() && dirent.name.endsWith(".json"))
-    .map(dirent => dirent.name.split(".")[0]);
+  return (
+    fs
+      .readdirSync(path, { withFileTypes: true })
+      // Skip hidden files such as rocketh's `.pending_transactions.json`: they are not contracts
+      .filter(dirent => dirent.isFile() && dirent.name.endsWith(".json") && !dirent.name.startsWith("."))
+      .map(dirent => dirent.name.split(".")[0])
+  );
 }
 
 // Resolve a contract by its NAME, not its .sol filename (handles multi-contract
