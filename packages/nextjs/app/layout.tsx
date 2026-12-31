@@ -12,8 +12,8 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata = getMetadata({
-  title: "DEX | Speedrun Ethereum",
-  description: "Built with 🏗 Scaffold-ETH 2",
+  title: "Balloons DEX",
+  description: "An ETH / BAL exchange with slippage limits, deadlines and re-entrancy protection",
 });
 
 const ScaffoldEthApp = ({ children }: { children: React.ReactNode }) => {

@@ -152,6 +152,12 @@ const drawPillLabel = (
   ctx.restore();
 };
 
+/** Same formula as price() in DEX.sol, for display only */
+const outputAfterFee = (input: number, inputReserve: number, outputReserve: number) => {
+  const inputWithFee = input * 0.997;
+  return Math.round((10000 * (inputWithFee * outputReserve)) / (inputReserve + inputWithFee)) / 10000;
+};
+
 export interface ICurveProps {
   ethReserve: number;
   tokenReserve: number;
@@ -443,7 +449,7 @@ export const Curve: FC<ICurveProps> = (props: ICurveProps) => {
         });
       }
 
-      const amountGained = Math.round((10000 * (props.addingEth * props.tokenReserve)) / newEthReserve) / 10000;
+      const amountGained = outputAfterFee(props.addingEth, props.ethReserve, props.tokenReserve);
       {
         // 🎈 pill: directly BELOW the lower (new) point.
         const text = `${amountGained} 🎈 out (fee incl.)`;
@@ -496,7 +502,7 @@ export const Curve: FC<ICurveProps> = (props: ICurveProps) => {
         });
       }
 
-      const amountGained = Math.round((10000 * (props.addingToken * props.ethReserve)) / newTokenReserve) / 10000;
+      const amountGained = outputAfterFee(props.addingToken, props.tokenReserve, props.ethReserve);
       {
         // ETH pill: directly ABOVE the new point.
         const text = `${amountGained} ETH out (fee incl.)`;

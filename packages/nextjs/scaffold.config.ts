@@ -13,9 +13,12 @@ export type ScaffoldConfig = BaseConfig;
 
 export const DEFAULT_ALCHEMY_API_KEY = "alch_POFG1pxL3l8M1WB7WHNS-";
 
+// Sepolia by default. To use the local chain: NEXT_PUBLIC_USE_LOCAL_CHAIN=true yarn start
+const targetNetwork = process.env.NEXT_PUBLIC_USE_LOCAL_CHAIN === "true" ? chains.hardhat : chains.sepolia;
+
 const scaffoldConfig = {
   // The networks on which your DApp is live
-  targetNetworks: [chains.sepolia],
+  targetNetworks: [targetNetwork],
   // The interval (in ms) at which your front-end polls the RPC servers for new data.
   // It also sets how often a contract that was not found is checked again, on every network.
   // Other polling on the local network ignores it and uses viem's default (4000).

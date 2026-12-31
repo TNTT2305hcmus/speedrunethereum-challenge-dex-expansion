@@ -1,5 +1,9 @@
 "use client";
 
+/* eslint-disable @typescript-eslint/no-deprecated --
+ * useScaffoldEventHistory is deprecated in favour of an indexer for production traffic.
+ * This page only reads the few events of one testnet demo contract, so getLogs is enough.
+ */
 import { Address } from "@scaffold-ui/components";
 import type { NextPage } from "next";
 import { formatEther } from "viem";
