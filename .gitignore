@@ -27,3 +27,6 @@ dist
 .vercel
 .env*
 !.env.example
+
+# lab report with personal details
+Lab3_Report.pdf
